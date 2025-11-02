@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Strengthening the Health Care Delivery System — Slides 1-10</title>
+
+<!-- Tailwind (kept from original slides) -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwindcss.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Times+New+Roman:wght@400;700&display=swap" rel="stylesheet"/>
+
+<!-- Chart.js for Slide 6 -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  html,body { height:100%; margin:0; padding:0; background:#f3f4f6; font-family: 'Times New Roman', Times, serif; }
+  .viewer {
+    width:1280px;
+    height:720px;
+    margin:30px auto;
+    position:relative;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .slide {
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    display:none;
+    flex-direction:column;
+  }
+  .slide.active { display:flex; }
+  .slide-content {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px;
+    z-index:10;
+  }
+  .slide-header { font-size:28pt; font-weight:700; color:#004080; line-height:1.3; max-width:900px; margin-bottom:40px; }
+  .presenter-details { font-size:16pt; color:#333; margin-bottom:8px; }
+  .contact-details { font-size:14pt; color:#555; margin-top:6px; }
+  .header-accent, .footer-accent {
+    position:absolute;
+    left:0;
+    width:100%;
+    height:12px;
+    background-color:#007055;
+    z-index:20;
+  }
+  .header-accent { top:0; }
+  .footer-accent { bottom:0; }
+  .decorative-element {
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background-color: rgba(0,112,85,0.08);
+    bottom:-100px;
+    right:-100px;
+    z-index:1;
+  }
+  .decorative-element-2 {
+    position:absolute;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    background-color: rgba(0,64,128,0.07);
+    top:-50px;
+    left:-50px;
+    z-index:1;
+  }
+
+  /* Reusable styles for content slides */
+  .slide-inner { display:flex; flex-direction:column; padding:80px 100px; width:100%; box-sizing:border-box; }
+  .slide-title { font-size:26pt; font-weight:700; color:#004080; margin-bottom:30px; border-bottom:2px solid #007055; padding-bottom:10px; text-align:left; width:100%; }
+  .content-body { font-size:16pt; color:#333; line-height:1.6; text-align:left; }
+  .bullet-list { padding-left:28px; list-style:disc; }
+  .bullet-list li { margin-bottom:18px; }
+  .numbered-list { padding-left:28px; list-style:decimal; }
+  .chart-container { width:100%; height:350px; margin:20px 0; }
+  .key-findings { background-color: rgba(0,112,85,0.1); padding:15px; border-left:4px solid #007055; margin-bottom:20px; }
+  .data-table { width:100%; border-collapse:collapse; margin:20px 0; }
+  .data-table th { background-color:#004080; color:#fff; padding:12px; text-align:left; font-weight:700; font-size:18pt; }
+  .data-table td { padding:12px; border-bottom:1px solid #ddd; font-size:16pt; }
+  .data-table tr:nth-child(even) { background-color: rgba(0,112,85,0.08); }
+
+  .slide-number-display {
+    position:absolute;
+    bottom:25px;
+    right:30px;
+    font-size:14pt;
+    color:#666;
+    z-index:30;
+  }
+
+  /* Nav controls */
+  .controls {
+    position:absolute;
+    top:50%;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:space-between;
+    transform:translateY(-50%);
+    pointer-events:none;
+    z-index:40;
+  }
+  .control-btn {
+    pointer-events:auto;
+    background:rgba(255,255,255,0.85);
+    border:1px solid rgba(0,0,0,0.08);
+    padding:10px 14px;
+    margin:0 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  /* Responsive smaller screens */
+  @media (max-width:1400px) {
+    .viewer { width:92%; height:auto; aspect-ratio:16/9; }
+  }
+</style>
+</head>
+<body>
+
+<div class="viewer" id="viewer">
+
+  <!-- Header & decorative elements are per viewer for visual consistency -->
+  <div class="header-accent"></div>
+  <div class="decorative-element"></div>
+  <div class="decorative-element-2"></div>
+
+  <!-- Slide 1 -->
+  <section class="slide active" data-slide="1" id="slide-1">
+    <div class="slide-content">
+      <div class="slide-header">
+        Strengthening the Health Care Delivery System: Challenges and Opportunities
+      </div>
+      <div class="presenter-details"><strong>Presenter:</strong> Bhaskar Tiwari (M.P.H)</div>
+      <div class="presenter-details">Institute of Public Health, RUHS, Jaipur, India</div>
+      <div class="contact-details">
+        <div>Email: bhaskartivari33@gmail.com</div>
+        <div>Contact: +91-7891778282</div>
+      </div>
+    </div>
+    <div class="slide-number-display">1</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide" data-slide="2" id="slide-2">
+    <div class="slide-inner">
+      <div class="slide-title">Introduction</div>
+      <div class="content-body">
+        <ul class="bullet-list">
+          <li>India's healthcare system has expanded in the past decade, with initiatives like Ayushman Bharat improving coverage.</li>
+          <li>Disparities persist in access, affordability, and quality, especially in rural and underserved areas.</li>
+          <li>Despite investments, delivery remains fragmented and unevenly distributed.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-number-display">2</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide" data-slide="3" id="slide-3">
+    <div class="slide-inner">
+      <div class="slide-title">Introduction / Rationale</div>
+      <div class="content-body">
+        <ul class="bullet-list">
+          <li>Strengthening healthcare delivery is vital for achieving Universal Health Coverage (UHC).</li>
+          <li>Addressing challenges in infrastructure, human resources, and digital integration is key to improving system performance.</li>
+          <li>This study provides evidence-based insights to guide reforms for a more equitable and efficient system.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-number-display">3</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide" data-slide="4" id="slide-4">
+    <div class="slide-inner">
+      <div class="slide-title">Aim and Objectives</div>
+      <div class="content-body">
+        <div style="margin-bottom:18px;">
+          <div style="font-weight:700; font-size:18pt; color:#004080; margin-bottom:8px;">Aim:</div>
+          <div>To examine India's healthcare delivery system, identify challenges, and propose strategies to enhance access, efficiency, and equity.</div>
+        </div>
+        <div style="font-weight:700; font-size:18pt; color:#004080; margin-bottom:8px;">Objectives:</div>
+        <ol class="numbered-list">
+          <li>Assess current healthcare delivery structure across primary, secondary, and tertiary levels.</li>
+          <li>Identify key barriers affecting access and quality.</li>
+          <li>Recommend actionable strategies to strengthen system performance.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-number-display">4</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide" data-slide="5" id="slide-5">
+    <div class="slide-inner">
+      <div class="slide-title">Methodology</div>
+      <div class="content-body">
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700; min-width:180px; display:inline-block;">Study Design:</div>
+          <div style="display:inline-block;">Mixed-method (Quantitative + Qualitative)</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700; min-width:180px; display:inline-block;">Data Sources:</div>
+          <div style="display:inline-block;">NFHS-5 (2019–21), Rural Health Statistics (2021–22)</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700; min-width:180px; display:inline-block;">Participants:</div>
+          <div style="display:inline-block;">50 healthcare stakeholders (patients, providers, administrators)</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700; min-width:180px; display:inline-block;">Tools:</div>
+          <div style="display:inline-block;">Structured interviews, statistical analysis of national datasets</div>
+        </div>
+        <div>
+          <div style="font-weight:700; min-width:180px; display:inline-block;">Analysis:</div>
+          <div style="display:inline-block;">Combined trend evaluation and thematic analysis for comprehensive insights</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number-display">5</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 6 (Chart) -->
+  <section class="slide" data-slide="6" id="slide-6">
+    <div class="slide-inner">
+      <div class="slide-title">Results: Institutional Deliveries &amp; Immunization</div>
+      <div class="content-body">
+        <div class="key-findings">
+          <strong>Key Findings (NFHS-4 vs NFHS-5):</strong>
+          <div>• Institutional deliveries: 79% → 89%</div>
+          <div>• Full immunization: 62% → 76%</div>
+          <div style="margin-top:8px;">Interpretation: Reflects strengthened public health initiatives and improved service utilization.</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="healthcareChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number-display">6</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 7 (Table) -->
+  <section class="slide" data-slide="7" id="slide-7">
+    <div class="slide-inner">
+      <div class="slide-title">Results: Key Gaps and Opportunities</div>
+      <div class="content-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Challenge Area</th>
+              <th>Recommended Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Uneven Specialist Availability</td>
+              <td>Incentivize rural postings; strengthen telemedicine support</td>
+            </tr>
+            <tr>
+              <td>High Out-of-Pocket Expenditure</td>
+              <td>Expand Ayushman Bharat coverage and awareness</td>
+            </tr>
+            <tr>
+              <td>Weak Referral Systems</td>
+              <td>Implement digital referral tracking mechanisms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="slide-number-display">7</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide" data-slide="8" id="slide-8">
+    <div class="slide-inner">
+      <div class="slide-title">Discussion</div>
+      <div class="content-body">
+        <ul class="bullet-list">
+          <li>Findings align with national reports highlighting gaps in human resources and financing mechanisms.</li>
+          <li>Effective implementation of National Health Policy 2017 goals requires decentralization and accountability.</li>
+          <li>Comparative studies indicate that countries with strong primary healthcare systems show better health outcomes and cost-efficiency.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-number-display">8</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 9 -->
+  <section class="slide" data-slide="9" id="slide-9">
+    <div class="slide-inner">
+      <div class="slide-title">Conclusion and Summary</div>
+      <div class="content-body">
+        <ul class="bullet-list">
+          <li>India's healthcare system shows measurable progress but remains unequal and resource-limited.</li>
+          <li>Integrated health service delivery is critical to bridge rural-urban disparities.</li>
+        </ul>
+
+        <div style="font-weight:700; font-size:16pt; color:#004080; margin-top:12px; margin-bottom:8px;">Policy reforms should focus on:</div>
+        <ul class="bullet-list">
+          <li>Equitable resource allocation.</li>
+          <li>Strengthening public health infrastructure.</li>
+          <li>Adopting digital health innovations for efficiency.</li>
+        </ul>
+
+        <div style="font-weight:700; color:#007055; margin-top:18px; font-style:italic;">Outcome: A resilient, inclusive healthcare system moving toward Universal Health Coverage.</div>
+      </div>
+    </div>
+    <div class="slide-number-display">9</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide" data-slide="10" id="slide-10">
+    <div class="slide-inner">
+      <div class="slide-title">References</div>
+      <div class="content-body">
+        <ol style="padding-left:28px;">
+          <li style="margin-bottom:12px;">National Family Health Survey (NFHS-5), 2019–21.</li>
+          <li style="margin-bottom:12px;">Rural Health Statistics, 2021–22, Ministry of Health and Family Welfare, Govt. of India.</li>
+          <li style="margin-bottom:12px;">National Health Policy, 2017.</li>
+          <li style="margin-bottom:12px;">WHO (2021). Universal Health Coverage and Primary Health Care.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-number-display">10</div>
+    <div class="footer-accent"></div>
+  </section>
+
+  <!-- Navigation controls -->
+  <div class="controls" aria-hidden="true">
+    <div style="display:flex; align-items:center;">
+      <button class="control-btn" id="prevBtn" title="Previous (←)">◀ Prev</button>
+    </div>
+    <div style="display:flex; align-items:center;">
+      <button class="control-btn" id="nextBtn" title="Next (→)">Next ▶</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Basic slide navigation
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+    });
+    current = index;
+    // update slide-number-display is already per slide
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    const nextIndex = (current - 1 + slides.length) % slides.length;
+    showSlide(nextIndex);
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    const nextIndex = (current + 1) % slides.length;
+    showSlide(nextIndex);
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      const nextIndex = (current + 1) % slides.length;
+      showSlide(nextIndex);
+    } else if (e.key === 'ArrowLeft') {
+      const nextIndex = (current - 1 + slides.length) % slides.length;
+      showSlide(nextIndex);
+    }
+  });
+
+  // Initialize Chart.js on slide 6
+  document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('healthcareChart');
+    if (ctx) {
+      const chart = new Chart(ctx.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Institutional Deliveries', 'Full Immunization'],
+          datasets: [
+            {
+              label: 'NFHS-4',
+              data: [79, 62],
+              backgroundColor: '#004080',
+              borderWidth: 1
+            },
+            {
+              label: 'NFHS-5',
+              data: [89, 76],
+              backgroundColor: '#007055',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: {
+                display: true,
+                text: 'Percentage (%)',
+                font: {
+                  family: 'Times New Roman',
+                  size: 14
+                }
+              },
+              ticks: {
+                font: {
+                  family: 'Times New Roman'
+                }
+              }
+            },
+            x: {
+              ticks: {
+                font: {
+                  family: 'Times New Roman'
+                }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                font: {
+                  family: 'Times New Roman',
+                  size: 14
+                }
+              }
+            },
+            title: {
+              display: true,
+              text: 'Healthcare Indicators Progress',
+              font: {
+                family: 'Times New Roman',
+                size: 16
+              }
+            }
+          }
+        }
+      });
+    }
+  });
+
+  // Optional: expose simple API for jumping to slide (e.g., showSlide(3))
+  window.goToSlide = showSlide;
+</script>
+
+</body>
+</html>
